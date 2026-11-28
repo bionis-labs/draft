@@ -1,0 +1,90 @@
+:root,
+:root[data-look="obsidian"] {
+  --note: "Avenir Next", "SF Pro Text", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #0b0c0e;
+  --panel: #131518;
+  --ink: #a0a6ae;
+  --dim: #9ba1a9;
+  --head: #f3f4f6;
+  --accent: #ffb224;
+  --line: #2a2e34;
+  --hover: #1b1e22;
+  --lift: #000000;
+  --row: #262a30;
+  --row-ink: #f3f4f6;
+  --sel: #2f343b;
+  --sel-ink: #f3f4f6;
+  --sel-code: #23272c;
+  --caret: #ffb224;
+  --scroll: #4a5058;
+  --s-kw: #ffb224;
+  --s-str: #9be28b;
+  --s-num: #7cc4ff;
+  --s-com: #7d848c;
+  --s-fn: #ffd37a;
+  --s-type: #5fd1c5;
+  --s-prop: #7cc4ff;
+  --s-op: #9ba1a9;
+  --s-var: #f3f4f6;
+  color-scheme: dark;
+}
+
+:root[data-look="paper"] {
+  --note: "Iowan Old Style", Charter, "New York", ui-serif, Georgia, serif;
+  --bg: #fbfbf9;
+  --panel: #f0f1ef;
+  --ink: #25282c;
+  --dim: #5d646b;
+  --head: #25282c;
+  --accent: #a62f2a;
+  --line: #b7bcc0;
+  --hover: #e6e8e5;
+  --lift: #c4c8c3;
+  --row: #d6e6ae;
+  --row-ink: #25282c;
+  --sel: #d6e6ae;
+  --sel-ink: #25282c;
+  --sel-code: #d6e6ae;
+  --caret: #a62f2a;
+  --scroll: #9aa0a6;
+  --s-kw: #a62f2a;
+  --s-str: #2f6b34;
+  --s-num: #8a4b00;
+  --s-com: #5d646b;
+  --s-fn: #0f6b6b;
+  --s-type: #1f5c8a;
+  --s-prop: #1f5c8a;
+  --s-op: #5d646b;
+  --s-var: #25282c;
+  color-scheme: light;
+}
+
+:root[data-look="cyber"] {
+  --note: "Avenir Next", "SF Pro Text", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #130a25;
+  --panel: #20103d;
+  --ink: #f9cdf6;
+  --dim: #d8b4d7;
+  --head: #ffffff;
+  --accent: #ff40b9;
+  --line: #80205d;
+  --hover: #54368e;
+  --lift: #07030f;
+  --row: #54368e;
+  --row-ink: #ffffff;
+  --sel: #80205d;
+  --sel-ink: #efe9f9;
+  --sel-code: #282540;
+  --caret: #ff40b9;
+  --scroll: #7f4cd6;
+  --s-kw: #ff40b9;
+  --s-str: #ffc102;
+  --s-num: #56ff65;
+  --s-com: #b79ad6;
+  --s-fn: #56ff65;
+  --s-type: #9658ff;
+  --s-prop: #ffc102;
+  --s-op: #ff4146;
+  --s-var: #54ddff;
+  color-scheme: dark;
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-look="obsidian">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Draft</title>
+  <link rel="stylesheet" href="/src/looks.css">
+  <link rel="stylesheet" href="/src/marks.css">
+  <link rel="stylesheet" href="/src/fade.css">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main id="slab" class="slab" data-save="saved" data-file-drop-target>
+    <div id="ribbons" class="ribbons" role="group" aria-label="Pinned pages"></div>
+    <div id="sheet" class="sheet">
+      <div id="msel" class="msel" aria-hidden="true"></div>
+      <textarea id="note" spellcheck="false" aria-label="Page text"></textarea>
+      <div id="hlwrap" class="hlwrap" aria-hidden="true"><pre id="hl" class="hl"></pre></div>
+      <div id="ghosts" class="ghosts" aria-hidden="true"></div>
+      <i id="caret" class="caret" aria-hidden="true" hidden></i>
+      <div id="mcarets" class="mcarets" aria-hidden="true"></div>
+      <button id="ear" class="ear" type="button" aria-label="Save file" aria-hidden="true" tabindex="-1" inert><i class="corner" aria-hidden="true"></i></button>
+      <div class="spinebox"><nav id="spine" class="spine" aria-label="Pages"></nav></div>
+    </div>
+    <footer id="strip" class="strip">
+      <div class="where">
+        <p id="strip-error" class="strip-error" role="alert" hidden></p>
+        <p id="strip-note" class="strip-note" hidden></p>
+        <p id="strip-file" class="strip-file" hidden>
+          <span class="path"><span id="strip-head" class="path-head"></span><span id="strip-tail" class="path-tail"></span></span>
+          <span id="strip-kind" class="kind"></span>
+        </p>
+        <p id="strip-unsaved" class="strip-unsaved" hidden></p>
+        <p id="strip-code" class="strip-code" hidden></p>
+        <p id="strip-gone" class="strip-link" hidden>
+          <span id="strip-gone-text"></span>
+          <button id="strip-write" class="text-button" type="button">Write it back</button>
+        </p>
+        <p id="strip-conflict" class="strip-link" hidden>
+          <span id="strip-conflict-text"></span>
+          <span class="strip-choices">
+            <button id="strip-theirs" class="text-button" type="button">Load theirs</button>
+            <button id="strip-mine" class="text-button" type="button">Keep mine</button>
+          </span>
+        </p>
+      </div>
+      <span class="dot" aria-hidden="true"></span>
+    </footer>
+    <div id="dropzone" class="dropzone" aria-hidden="true"><span class="dropzone-text">Drop to open</span></div>
+    <p id="announce" class="visually-hidden" role="status" aria-live="polite"></p>
+    <div id="finder" class="finder" role="dialog" aria-label="Find a page" inert>
+      <div class="finder-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        <input id="finder-query" class="finder-query" type="text" role="combobox" aria-expanded="true" aria-controls="finder-grid" aria-autocomplete="list" aria-label="Search pages" placeholder="Find a page" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <div id="finder-grid" class="finder-grid" role="listbox" aria-label="Pages"></div>
+      <p id="finder-empty" class="finder-empty" hidden></p>
+      <p id="finder-count" class="visually-hidden" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+  <div id="palette" class="palette" inert>
+    <div class="palette-input">
+      <span id="palette-crumb" class="crumb" hidden></span>
+      <input id="palette-query" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-haspopup="listbox" aria-label="Commands" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <ul id="palette-list" class="palette-list" role="listbox" aria-label="Results"></ul>
+    <p id="palette-empty" class="palette-empty" hidden></p>
+    <p id="palette-error" class="palette-error" role="alert" hidden></p>
+    <p id="palette-count" class="visually-hidden" role="status" aria-live="polite"></p>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

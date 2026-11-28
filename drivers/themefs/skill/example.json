@@ -1,0 +1,23 @@
+{
+  "name": "Solar Dusk",
+  "base": "obsidian",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#1c1814",
+    "panel": "#26201a",
+    "ink": "#c9b8a2",
+    "dim": "#b3a28c",
+    "head": "#f2e6d4",
+    "accent": "#e0a458",
+    "line": "#4a3d30",
+    "hover": "#33291f",
+    "row": "#443525",
+    "row-ink": "#f2e6d4",
+    "sel": "#443525",
+    "sel-ink": "#f2e6d4",
+    "sel-code": "#2c2218",
+    "caret": "#e0a458",
+    "scroll": "#6b5842",
+    "lift": "#0f0c09"
+  }
+}

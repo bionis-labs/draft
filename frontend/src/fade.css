@@ -1,0 +1,189 @@
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0b0c0e;
+}
+
+@property --panel {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #131518;
+}
+
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a0a6ae;
+}
+
+@property --dim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9ba1a9;
+}
+
+@property --head {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3f4f6;
+}
+
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffb224;
+}
+
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2a2e34;
+}
+
+@property --hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1b1e22;
+}
+
+@property --row {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #262a30;
+}
+
+@property --row-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3f4f6;
+}
+
+@property --sel {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2f343b;
+}
+
+@property --sel-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3f4f6;
+}
+
+@property --caret {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffb224;
+}
+
+@property --scroll {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4a5058;
+}
+
+@property --mark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffb224;
+}
+
+@property --mark-now {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffd37a;
+}
+
+@property --s-kw {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffb224;
+}
+
+@property --s-str {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9be28b;
+}
+
+@property --s-num {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7cc4ff;
+}
+
+@property --s-com {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7d848c;
+}
+
+@property --s-fn {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffd37a;
+}
+
+@property --s-type {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5fd1c5;
+}
+
+@property --s-prop {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7cc4ff;
+}
+
+@property --s-op {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9ba1a9;
+}
+
+@property --s-var {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3f4f6;
+}
+
+:root[data-fade] {
+  transition:
+    --bg 200ms var(--glide),
+    --panel 200ms var(--glide),
+    --ink 200ms var(--glide),
+    --dim 200ms var(--glide),
+    --head 200ms var(--glide),
+    --accent 200ms var(--glide),
+    --line 200ms var(--glide),
+    --hover 200ms var(--glide),
+    --row 200ms var(--glide),
+    --row-ink 200ms var(--glide),
+    --sel 200ms var(--glide),
+    --sel-ink 200ms var(--glide),
+    --caret 200ms var(--glide),
+    --scroll 200ms var(--glide),
+    --s-kw 200ms var(--glide),
+    --s-str 200ms var(--glide),
+    --s-num 200ms var(--glide),
+    --s-com 200ms var(--glide),
+    --s-fn 200ms var(--glide),
+    --s-type 200ms var(--glide),
+    --s-prop 200ms var(--glide),
+    --s-op 200ms var(--glide),
+    --s-var 200ms var(--glide);
+}
+
+:root[data-fade] [data-page-look] {
+  transition:
+    --mark 200ms var(--glide),
+    --mark-now 200ms var(--glide);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-fade],
+  :root[data-fade] [data-page-look] {
+    transition: none;
+  }
+}

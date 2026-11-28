@@ -1,0 +1,30 @@
+[data-page-look="paper"] {
+  --mark-dark: #f0706a;
+  --mark-light: #a62f2a;
+  --mark-now-dark: #ff948d;
+  --mark-now-light: #7c1f1b;
+}
+
+[data-page-look="obsidian"] {
+  --mark-dark: #ffb224;
+  --mark-light: #a86a00;
+  --mark-now-dark: #ffd37a;
+  --mark-now-light: #6b4300;
+}
+
+[data-page-look="cyber"] {
+  --mark-dark: #ff66c8;
+  --mark-light: #c2128a;
+  --mark-now-dark: #ff8fd8;
+  --mark-now-light: #8f0a65;
+}
+
+[data-page-look] {
+  --mark: var(--mark-dark);
+  --mark-now: var(--mark-now-dark);
+}
+
+:root[data-look="paper"] [data-page-look] {
+  --mark: var(--mark-light);
+  --mark-now: var(--mark-now-light);
+}
