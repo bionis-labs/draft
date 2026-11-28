@@ -1,0 +1,92 @@
+version: 2
+
+project_name: draft
+
+before:
+  hooks:
+    - npm ci --prefix frontend
+    - npm run build --prefix frontend
+    - sh -c "mkdir -p bin && sed 's/0\.0\.1/{{ .Version }}/g' build/darwin/Info.plist > bin/Info.plist"
+
+builds:
+  - id: draft
+    main: ./cmd/draft
+    binary: Draft.app/Contents/MacOS/draft
+    env:
+      - CGO_ENABLED=1
+      - CGO_CFLAGS=-mmacosx-version-min=12.0
+      - CGO_LDFLAGS=-mmacosx-version-min=12.0
+      - MACOSX_DEPLOYMENT_TARGET=12.0
+    hooks:
+      post:
+        - sh scripts/bundle.sh "{{ .Path }}"
+    goos:
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    tags:
+      - production
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+
+archives:
+  - id: default
+    formats:
+      - zip
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - src: "dist/draft_{{ .Os }}_{{ .Arch }}_*/Draft.app/Contents/Info.plist"
+        dst: Draft.app/Contents
+        strip_parent: true
+      - src: "dist/draft_{{ .Os }}_{{ .Arch }}_*/Draft.app/Contents/Resources/*"
+        dst: Draft.app/Contents/Resources
+        strip_parent: true
+      - src: "dist/draft_{{ .Os }}_{{ .Arch }}_*/Draft.app/Contents/_CodeSignature/*"
+        dst: Draft.app/Contents/_CodeSignature
+        strip_parent: true
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+
+release:
+  github:
+    owner: bionis-labs
+    name: draft
+
+homebrew_casks:
+  - name: draft
+    binaries:
+      - Draft.app/Contents/MacOS/draft
+    repository:
+      owner: bionis-labs
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    directory: Casks
+    homepage: "https://github.com/bionis-labs/draft"
+    description: "A very fast, very small notebook for scratch notes"
+    custom_block: |
+      app "Draft.app"
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .AppDir }}/Draft.app"]
+          end
+    uninstall:
+      quit:
+        - com.bionislabs.draft
+    zap:
+      trash:
+        - "~/Library/LaunchAgents/com.bionislabs.draft.plist"
