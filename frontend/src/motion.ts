@@ -1,6 +1,6 @@
 export const GLIDE = "cubic-bezier(0.65, 0, 0.35, 1)";
 
-export const DURATION = { turn: 120, rise: 160, sink: 160, settle: 160, summon: 160 } as const;
+export const DURATION = { turn: 120, rise: 160, sink: 160, settle: 160 } as const;
 
 export type Direction = 1 | -1;
 

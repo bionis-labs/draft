@@ -30,7 +30,7 @@ test("destroy is the inverse of rise", () => {
 });
 
 test("the picked timings and curve", () => {
-  assert.deepEqual(DURATION, { turn: 120, rise: 160, sink: 160, settle: 160, summon: 160 });
+  assert.deepEqual(DURATION, { turn: 120, rise: 160, sink: 160, settle: 160 });
   assert.equal(GLIDE, "cubic-bezier(0.65, 0, 0.35, 1)");
 });
 

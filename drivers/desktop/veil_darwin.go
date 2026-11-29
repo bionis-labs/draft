@@ -16,7 +16,7 @@ const (
 	veilLevel           = 2
 	veilSpaceBehavior   = 1 | 16 | 256
 	veilShade           = 0.58
-	veilFade            = 160 * time.Millisecond
+	veilFade            = 90 * time.Millisecond
 	veilFrame           = 8 * time.Millisecond
 	veilBlack           = 0.0
 	frameSelector       = "frame"
@@ -74,9 +74,14 @@ func runVeilFade() {
 	for {
 		time.Sleep(veilFrame)
 		now := time.Now()
-		step := float64(now.Sub(last)) / float64(veilFade)
+		elapsed := now.Sub(last)
 		last = now
 		veilMu.Lock()
+		fade := veilFade
+		if veilProgress > veilWanted {
+			fade = leaveFade
+		}
+		step := float64(elapsed) / float64(fade)
 		switch {
 		case veilProgress < veilWanted:
 			veilProgress = min(veilProgress+step, veilWanted)

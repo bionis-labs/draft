@@ -2,6 +2,7 @@
   --ui: "Avenir Next", "SF Pro Text", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", "Courier New", monospace;
   --glide: cubic-bezier(0.65, 0, 0.35, 1);
+  --snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root[data-code="true"] {
@@ -36,7 +37,7 @@ body {
   height: 100%;
   overflow: hidden;
   border-left: 1px solid var(--line);
-  transition: opacity 160ms var(--glide);
+  transition: opacity 90ms var(--snap);
 }
 
 .slab[data-top]::after {
@@ -51,6 +52,7 @@ body {
 
 .slab[data-leaving] {
   opacity: 0;
+  transition-duration: 60ms;
 }
 
 .slab[data-away] {
