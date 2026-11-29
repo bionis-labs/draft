@@ -18,7 +18,7 @@ type panel struct {
 }
 
 const (
-	leaveFade         = 160 * time.Millisecond
+	leaveFade         = 60 * time.Millisecond
 	panelLeavingEvent = "panel-leaving"
 )
 
