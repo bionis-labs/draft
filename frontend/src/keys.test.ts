@@ -133,9 +133,9 @@ test("no other Option chord belongs to the carets", () => {
   assert.equal(caretActionFor(press("d", { altKey: true, metaKey: true })), null);
 });
 
-test("Cmd+D selects the next match and Cmd+Shift+L selects every match, whatever the case", () => {
-  assert.equal(caretActionFor(press("d", { metaKey: true })), "selectNext");
-  assert.equal(caretActionFor(press("D", { ctrlKey: true })), "selectNext");
+test("Cmd+D duplicates lines and Cmd+Shift+L selects every match, whatever the case", () => {
+  assert.equal(caretActionFor(press("d", { metaKey: true })), "duplicateLines");
+  assert.equal(caretActionFor(press("D", { ctrlKey: true })), "duplicateLines");
   assert.equal(caretActionFor(press("l", { metaKey: true, shiftKey: true })), "selectAll");
   assert.equal(caretActionFor(press("L", { ctrlKey: true, shiftKey: true })), "selectAll");
 });

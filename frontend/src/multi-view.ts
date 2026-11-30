@@ -8,8 +8,11 @@ import {
   deleteForward,
   deleteToLineStart,
   deleteWordBackward,
+  duplicateLines,
   end,
   isEmpty,
+  lineEnd,
+  lineStart,
   moveHorizontal,
   moveVertical,
   normalize,
@@ -18,7 +21,6 @@ import {
   replaceEach,
   scrollTarget,
   selectAllMatches,
-  selectNext,
   selectedText,
   single,
   start,
@@ -288,9 +290,15 @@ export function createMultiCaret(note: HTMLTextAreaElement, layers: MultiLayers,
     const action = caretActionFor(event);
     if (action !== null) {
       event.preventDefault();
-      if (action === "selectNext") place(selectNext(note.value, currentSelection()));
-      else if (action === "selectAll") place(selectAllMatches(note.value, currentSelection()));
+      if (action === "duplicateLines") {
+        if (!multi()) commit(duplicateLines(note.value, nativeRange()));
+      } else if (action === "selectAll") place(selectAllMatches(note.value, currentSelection()));
       else place(addVertical(measure().grid, currentSelection(), action === "caretAbove" ? -1 : 1));
+      return;
+    }
+    if (command && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "x" && !multi() && note.selectionStart === note.selectionEnd) {
+      const at = note.selectionStart;
+      note.setSelectionRange(lineStart(note.value, at), Math.min(lineEnd(note.value, at) + 1, note.value.length));
       return;
     }
     const plain = !command && !event.altKey && !event.shiftKey;

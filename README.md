@@ -45,7 +45,7 @@ The full map, with the reasoning behind every key, is in [docs/design/shortcuts.
 - **Pages.** One page per thought. Ribbons across the top, a spine you can open, drag to reorder.
 - **Saves itself.** Every keystroke. Notes live as plain text files in `~/.draft/pages`, so you can open them in any editor and back them up with anything.
 - **Real files too.** Open a file, edit it, save with `Cmd+S`. Turn a note into a file with the same shortcut.
-- **Multiple carets.** `Option+Up`, `Option+Down`, `Option+click`, `Cmd+D`, the usual suspects.
+- **Multiple carets.** `Option+Up`, `Option+Down`, `Option+click`, `Cmd+Shift+L`, the usual suspects.
 - **Syntax highlighting** when a page is code, picked by file extension.
 - **Looks.** Paper (warm white, brick red ribbon), Obsidian (black, amber ribbon) and Cyber (night purple, hot pink ribbon), per page or as the default. `Cmd+Shift+T` cycles them. [Write your own](docs/themes.md) by dropping a JSON file in `~/.draft/themes`. There is even a skill file, so your coding agent can make one for you.
 - **Command palette.** `Cmd+K` finds everything that is not a shortcut, by typing its name.

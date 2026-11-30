@@ -291,11 +291,8 @@ await scenario("Editing keys", "one\ntwo\nthree\nfour\nfive", {}, async (page) =
 
 await scenario("Selections, copy and paste", "foo bar foo\nbaz foo\nqux", {}, async (page) => {
   await caretAt(page, 1);
-  await hold(page, ["Meta"], () => page.keyboard.press("KeyD"));
-  check("Cmd+D selects the word", (await selected(page)).join() === "0,3", String(await selected(page)));
-  await hold(page, ["Meta"], () => page.keyboard.press("KeyD"));
-  await hold(page, ["Meta"], () => page.keyboard.press("KeyD"));
-  check("Cmd+D three times makes three carets", (await announced(page)) === "3 carets", await announced(page));
+  await hold(page, ["Meta", "Shift"], () => page.keyboard.press("KeyL"));
+  check("Cmd+Shift+L makes three carets", (await announced(page)) === "3 carets", await announced(page));
   await wait(250);
   check("secondary selections are drawn", (await boxes(page)) === 2, String(await boxes(page)));
   await shot(page, "prose-selections");
