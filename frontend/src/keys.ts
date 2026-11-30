@@ -40,7 +40,7 @@ export function actionFor(event: KeyInput): Action | null {
   return shiftedChords[key] ?? null;
 }
 
-export type CaretAction = "caretAbove" | "caretBelow" | "selectNext" | "selectAll";
+export type CaretAction = "caretAbove" | "caretBelow" | "duplicateLines" | "selectAll";
 
 export function caretActionFor(event: KeyInput): CaretAction | null {
   const hasCommand = event.metaKey || event.ctrlKey;
@@ -50,6 +50,6 @@ export function caretActionFor(event: KeyInput): CaretAction | null {
     return key === "ArrowUp" ? "caretAbove" : key === "ArrowDown" ? "caretBelow" : null;
   }
   if (!hasCommand) return null;
-  if (key === "d" && !event.shiftKey) return "selectNext";
+  if (key === "d" && !event.shiftKey) return "duplicateLines";
   return key === "l" && event.shiftKey ? "selectAll" : null;
 }

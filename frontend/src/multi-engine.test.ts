@@ -19,7 +19,7 @@ import {
   replaceEach,
   scrollTarget,
   selectAllMatches,
-  selectNext,
+  duplicateLines,
   selectedText,
   single,
   typeEach,
@@ -269,15 +269,25 @@ test("deleting to the line start and by word work at every caret", () => {
   assert.equal(apply(text, deleteWordBackward(text, carets).changes), "one \nthree ");
 });
 
-test("select next occurrence grows from a word, then wraps", () => {
-  const text = "cat dog cat bird cat";
-  let selection = single(cursor(1));
-  selection = selectNext(text, selection);
-  assert.deepEqual(spans(selection), [[0, 3]]);
-  selection = selectNext(text, selection);
-  selection = selectNext(text, selection);
-  selection = selectNext(text, selection);
-  assert.equal(selection.ranges.length, 3);
+test("duplicating with a caret copies the line down and keeps the column", () => {
+  const text = "ab\ncd\nef";
+  const edit = duplicateLines(text, cursor(4));
+  assert.equal(apply(text, edit.changes), "ab\ncd\ncd\nef");
+  assert.deepEqual(spans(edit.selection), [[7, 7]]);
+});
+
+test("duplicating a selection copies whole lines and selects the copy", () => {
+  const text = "123\n456\n789\nqwe\nasd";
+  const edit = duplicateLines(text, { anchor: 6, head: 13 });
+  assert.equal(apply(text, edit.changes), "123\n456\n789\nqwe\n456\n789\nqwe\nasd");
+  assert.deepEqual(spans(edit.selection), [[16, 28]]);
+});
+
+test("duplicating the last line without a break adds one", () => {
+  const text = "ab\ncd";
+  const edit = duplicateLines(text, cursor(4));
+  assert.equal(apply(text, edit.changes), "ab\ncd\ncd");
+  assert.deepEqual(spans(edit.selection), [[7, 7]]);
 });
 
 test("select all occurrences finds each one", () => {

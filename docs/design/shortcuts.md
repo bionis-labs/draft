@@ -35,7 +35,7 @@ This one uses Option (Alt), as in most code editors. Option appears only on the 
 | Add one caret below the bottommost caret | Option+Down |
 | Add a caret where you click | Option+click |
 | Replace the carets with one caret per dragged line (column select) | Option+drag over several lines |
-| Select the word at the caret, then the next match each time it is pressed | Cmd+D |
+| Duplicate the lines of the selection (or the caret line) downward, keeping the caret column, or selecting the copy | Cmd+D |
 | Select every match of the word or selection | Cmd+Shift+L |
 | Back to one caret | Esc (with one caret Esc still hides the window), or a plain click |
 

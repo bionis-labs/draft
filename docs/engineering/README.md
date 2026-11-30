@@ -89,7 +89,7 @@ All checked with Context7 against `v3.wails.io`.
 
 The editor stays a native `textarea`. Several carets are drawn over it and edited by our own engine, which was chosen over CodeMirror 6 after a spike (CodeMirror stays the way out if real files above about 2,000 lines become normal).
 
-- `multi-engine.ts` is pure: selections, per-range edits, Cmd+D and Cmd+Shift+L matching, and vertical placement from pixel positions (`Probe`: the x and y of an offset), so tabs, proportional text and wrapped lines line up. `multi-history.ts` groups the native undo steps of one multi-caret edit.
+- `multi-engine.ts` is pure: selections, per-range edits, line duplication, Cmd+Shift+L matching, and vertical placement from pixel positions (`Probe`: the x and y of an offset), so tabs, proportional text and wrapped lines line up. `multi-history.ts` groups the native undo steps of one multi-caret edit.
 - `multi-mirror.ts` measures offsets in a hidden copy of the text that shares the textarea's font and padding. `multi-view.ts` owns the events, draws the carets and the secondary selections in two layers, runs each edit as one native `execCommand` per caret, and sends one `input` event so autosave runs once.
 - With one caret nothing here runs: no mirror, no layout reads. Keys the engine does not know collapse to one caret.
 - Formats read every caret and selection through `planFormats` in `scopes.ts` and replace all the ranges as one undo step.

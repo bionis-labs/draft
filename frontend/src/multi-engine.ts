@@ -197,25 +197,21 @@ export function wordAt(text: string, at: number): Range | null {
   return lo === hi ? null : { anchor: lo, head: hi };
 }
 
-export function selectNext(text: string, selection: Selection): Selection {
-  const main = selection.ranges[selection.primary];
-  if (main === undefined) return selection;
-  if (isEmpty(main)) {
-    const ranges = selection.ranges.map((range) => wordAt(text, range.head) ?? range);
-    return normalize(ranges, selection.primary);
-  }
-  const needle = text.slice(start(main), end(main));
-  const taken = (at: number): boolean => selection.ranges.some((range) => start(range) < at + needle.length && end(range) > at);
-  let from = Math.max(...selection.ranges.map(end));
-  for (let pass = 0; pass < 2; pass += 1) {
-    for (let found = text.indexOf(needle, from); found >= 0; found = text.indexOf(needle, found + 1)) {
-      if (taken(found)) continue;
-      const ranges = [...selection.ranges, { anchor: found, head: found + needle.length }];
-      return normalize(ranges, ranges.length - 1);
-    }
-    from = 0;
-  }
-  return selection;
+export function duplicateLines(text: string, range: Range): Edit {
+  const lo = start(range);
+  const hi = end(range);
+  const lastChar = !isEmpty(range) && text[hi - 1] === "\n" ? hi - 1 : hi;
+  const from = lineStart(text, lo);
+  const to = lineEnd(text, lastChar);
+  const chunk = text.slice(from, to);
+  const hasBreak = to < text.length;
+  const insertAt = hasBreak ? to + 1 : to;
+  const insert = hasBreak ? `${chunk}\n` : `\n${chunk}`;
+  const shift = to + 1 - from;
+  const selection = isEmpty(range)
+    ? single(cursor(range.head + shift))
+    : single({ anchor: to + 1, head: to + 1 + chunk.length + (hasBreak ? 1 : 0) });
+  return { changes: [{ from: insertAt, to: insertAt, insert }], selection };
 }
 
 export function selectAllMatches(text: string, selection: Selection): Selection {
