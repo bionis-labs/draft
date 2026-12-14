@@ -69,6 +69,7 @@ func Run(opts Options) error {
 	sweeping, stopSweeping := context.WithCancel(context.Background())
 	defer stopSweeping()
 	go Every(sweeping, sweepEvery, func() { sweepTrash(opts) })
+	go watchMainThread(sweeping, opts.Logger)
 
 	window := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Name:             windowName,
@@ -94,7 +95,7 @@ func Run(opts Options) error {
 	pages.panel.Store(s)
 
 	window.RegisterHook(events.Common.WindowClosing, func(e *application.WindowEvent) {
-		opts.Logger.Debug("window close hidden")
+		opts.Logger.Info("window close hidden")
 		s.hide()
 		e.Cancel()
 	})
@@ -117,9 +118,11 @@ func Run(opts Options) error {
 	startSummon(app, opts, pages, s)
 	addTray(app, s)
 
+	opts.Logger.Info("draft running")
 	if err := app.Run(); err != nil {
 		return fmt.Errorf("desktop: run: %w", err)
 	}
+	opts.Logger.Info("draft stopped running")
 	return nil
 }
 

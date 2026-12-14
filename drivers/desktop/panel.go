@@ -23,7 +23,7 @@ const (
 )
 
 func (p *panel) show(placement Placement) {
-	p.logger.Debug("panel shown", "placement", placement)
+	p.logger.Info("panel shown", "placement", placement)
 	p.last.Store(int32(placement))
 	p.leave.Add(1)
 	p.dim.setLeaving(false)
@@ -34,6 +34,7 @@ func (p *panel) show(placement Placement) {
 }
 
 func (p *panel) hide() {
+	p.logger.Info("panel hidden")
 	ticket := p.leave.Add(1)
 	p.dim.setLeaving(true)
 	p.app.Event.Emit(panelLeavingEvent, true)
@@ -49,7 +50,7 @@ func (p *panel) showLast() { p.show(Placement(p.last.Load())) }
 func (p *panel) toggle(placement Placement) {
 	visible, focused := p.window.IsVisible(), p.window.IsFocused()
 	current := Placement(p.last.Load())
-	p.logger.Debug("summon shortcut pressed", "placement", placement, "visible", visible, "focused", focused, "current", current)
+	p.logger.Info("summon shortcut pressed", "placement", placement, "visible", visible, "focused", focused, "current", current)
 	if visible && focused && current == placement && !p.dim.isLeaving() {
 		p.hide()
 		return

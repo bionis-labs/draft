@@ -52,5 +52,6 @@ func (s *summoner) bind(name, keys string) error {
 		return fmt.Errorf("desktop: register %s: %w", keys, err)
 	}
 	s.registered[name] = keys
+	s.logger.Info("summon shortcut registered", "view", name, "shortcut", keys)
 	return nil
 }

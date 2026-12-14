@@ -66,6 +66,8 @@ wails3 build
 bin/draft
 ```
 
+Draft writes a log to `~/.draft/logs/draft-YYYY-MM-DD.log`, one file per day, and deletes files older than 7 days when it starts or rolls to a new day. It records the summon shortcuts, the tray, show and hide, and a warning when the main thread stops responding. Set `DRAFT_LOG_LEVEL=debug` for more.
+
 Run the checks (Go tests with the race detector, the architecture rules, the frontend tests):
 
 ```sh

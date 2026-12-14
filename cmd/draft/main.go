@@ -2,12 +2,15 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"log/slog"
 	"os"
 
 	"github.com/bionis-labs/draft/bridges"
 	"github.com/bionis-labs/draft/config"
 	"github.com/bionis-labs/draft/drivers/desktop"
+	"github.com/bionis-labs/draft/drivers/logfile"
+	"github.com/bionis-labs/draft/drivers/system"
 	"github.com/bionis-labs/draft/frontend"
 )
 
@@ -23,7 +26,8 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	logger := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: cfg.LogLevel}))
+	logger, closeLog := newLogger(cfg)
+	defer closeLog()
 
 	draft, err := bridges.New(cfg, logger)
 	if err != nil {
@@ -45,4 +49,19 @@ func run() error {
 		Assets:    assets,
 		Logger:    logger,
 	})
+}
+
+const logKeepDays = 7
+
+func newLogger(cfg config.Config) (*slog.Logger, func()) {
+	options := &slog.HandlerOptions{Level: cfg.LogLevel}
+	file, err := logfile.Open(cfg.LogsDir(), logKeepDays, system.Now)
+	if err != nil {
+		logger := slog.New(slog.NewTextHandler(os.Stderr, options))
+		logger.Warn("log file not opened, logging to stderr only", "error", err)
+		return logger, func() {}
+	}
+	logger := slog.New(slog.NewTextHandler(io.MultiWriter(file, os.Stderr), options))
+	logger.Info("draft starting", "logs", cfg.LogsDir(), "keepDays", logKeepDays, "pid", os.Getpid())
+	return logger, func() { _ = file.Close() }
 }
