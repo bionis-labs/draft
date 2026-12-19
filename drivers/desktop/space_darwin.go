@@ -3,7 +3,6 @@
 package desktop
 
 import (
-	"time"
 	"unsafe"
 
 	"github.com/ebitengine/purego/objc"
@@ -17,8 +16,6 @@ const (
 	orderFrontRegardlessSel   = "orderFrontRegardless"
 	behaviorMoveToActiveSpace = 1 << 1
 	behaviorFullScreenAux     = 1 << 8
-	behaviorCanJoinAllSpaces  = 1 << 0
-	pullSettle                = 40 * time.Millisecond
 )
 
 type nativeSpaces struct{ window *application.WebviewWindow }
@@ -47,9 +44,5 @@ func (n nativeSpaces) pull() {
 		window := n.handle()
 		send(window, behaviorSelector, uint64(behaviorMoveToActiveSpace|behaviorFullScreenAux))
 		send(window, orderFrontRegardlessSel)
-	})
-	time.Sleep(pullSettle)
-	application.InvokeSync(func() {
-		send(n.handle(), behaviorSelector, uint64(behaviorCanJoinAllSpaces|behaviorFullScreenAux))
 	})
 }

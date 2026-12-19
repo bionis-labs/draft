@@ -84,7 +84,7 @@ func Run(opts Options) error {
 		Mac: application.MacWindow{
 			WindowClass:        application.MacWindowClassPanel,
 			PanelPreferences:   application.MacPanelPreferences{NonActivating: true},
-			CollectionBehavior: application.MacWindowCollectionBehaviorCanJoinAllSpaces | application.MacWindowCollectionBehaviorFullScreenAuxiliary,
+			CollectionBehavior: application.MacWindowCollectionBehaviorMoveToActiveSpace | application.MacWindowCollectionBehaviorFullScreenAuxiliary,
 		},
 		URL: "/",
 	})
