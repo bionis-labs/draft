@@ -14,6 +14,7 @@ type panel struct {
 	logger *slog.Logger
 	last   atomic.Int32
 	dim    *dimmer
+	spaces spaceProbe
 	leave  atomic.Int32
 }
 
@@ -25,12 +26,13 @@ const (
 func (p *panel) show(placement Placement) {
 	p.logger.Info("panel shown", "placement", placement)
 	p.last.Store(int32(placement))
-	p.leave.Add(1)
+	ticket := p.leave.Add(1)
 	p.dim.setLeaving(false)
 	p.app.Event.Emit(panelLeavingEvent, false)
 	p.place(placement)
 	p.window.Show()
 	p.window.Focus()
+	p.checkLanded(ticket, false)
 }
 
 func (p *panel) hide() {

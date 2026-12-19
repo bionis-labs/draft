@@ -89,7 +89,7 @@ func Run(opts Options) error {
 		URL: "/",
 	})
 	dim := newDimmer(window)
-	s := &panel{app: app, window: window, logger: opts.Logger, dim: dim}
+	s := &panel{app: app, window: window, logger: opts.Logger, dim: dim, spaces: newSpaceProbe(window)}
 	pages.dim.Store(dim)
 	current.Store(s)
 	pages.panel.Store(s)
